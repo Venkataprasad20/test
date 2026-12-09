@@ -1,0 +1,18 @@
+
+node_modules
+.env
+.env.test
+.git
+.gitignore
+npm-debug.log
+coverage
+tests
+
+
+// Why do we need this?
+// - node_modules: Dependencies will be installed inside Docker.
+// - .env: Prevents sensitive credentials from being copied into the image.
+// - .env.test: Prevents test credentials from being copied.
+// - .git: Avoids copying Git history.
+// - tests: Excludes development tests from this production image.
+// - coverage: Excludes test coverage reports.
