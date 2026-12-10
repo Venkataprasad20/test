@@ -1,8 +1,8 @@
-name: Backend Tests
+
+name: PulseWorks AI CI
 
 on:
   push:
-<<<<<<< HEAD
     branches:
       - main
       
@@ -14,22 +14,15 @@ on:
 
 permissions:
   contents: read
-=======
-    branches: [main]
-  pull_request:
-    branches: [main]
->>>>>>> dev
 
 jobs:
-  test:
+  backend-tests:
+    name: Backend Jest Tests
+
     runs-on: ubuntu-latest
 
-    env:
-      MONGODB_URI: ${{ secrets.MONGODB_URI }}
-      JWT_SECRET: ${{ secrets.JWT_SECRET }}
-
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -37,22 +30,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Create test environment file
+      - name: Create test environment
         run: touch .env.test
 
-      - name: Verify environment variables
-        run: |
-          node -e '
-            console.log("MongoDB URI exists:", !!process.env.MONGODB_URI);
-            console.log("MongoDB URI valid:",
-              /^mongodb(\+srv)?:\/\//.test(process.env.MONGODB_URI || "")
-            );
-            console.log("JWT secret exists:", !!process.env.JWT_SECRET);
-          '
+      - name: Run Jest tests
+        run: npm test
 
       - name: Run Jest tests
         run: npm test
