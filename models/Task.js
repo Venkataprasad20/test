@@ -22,6 +22,7 @@ const taskSchema = new mongoose.Schema({
         default: "Pending"
     },
 
+    
     priority: {
         type: String,
         enum: ["Low", "Medium", "High"],
