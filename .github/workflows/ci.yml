@@ -22,19 +22,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Download project code from GitHub
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Install Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: package-lock.json
 
+      # 3. Install project dependencies
       - name: Install dependencies
         run: npm ci
 
+      # 4. Create .env.test file
+      - name: Create test environment
+        run: touch .env.test
+
+      # 5. Execute Jest test cases
       - name: Run Jest tests
         run: npm test
         env:
